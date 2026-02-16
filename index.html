@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  </head>
+  <body class="h-screen">
+    <div class="flex justify-center items-center">
+      <div class="w-[400px] h-[200px] bg-sky-800 rounded my-5 flex flex-col">
+        <input
+          type="text"
+          id="country"
+          class="w-[80%] bg-white mx-auto my-5 rounded"
+        />
+        <button
+          class="w-[25%] mx-auto bg-white rounded my-5 hover:bg-gray-600"
+          onclick="searchData()"
+        >
+          submit
+        </button>
+      </div>
+    </div>
+    <div id="result"></div>
+  </body>
+  <script>
+    function searchData() {
+      var countryName = country.value;
+      console.log(countryName);
+      fetch(`https://restcountries.com/v3.1/name/${countryName}?fullText=true`)
+        .then((res) => res.json()) //array of data
+        .then((data) => displayData(data)) //function
+        .catch((error) => {
+          alert("faild to fetch country details");
+        });
+    }
+    function displayData(data) {
+      capital = data[0].capital;
+      flags = data[0].flags.png;
+      name = data[0].name.common;
+      content = data[0].flags.alt;
+      currencies = data[0].currencies.symbol;
+      region = data[0].region;
+      coatOfArms = data[0].coatOfArms.svg;
+      htmlData = `<div class="min-h-[700px] w-[100%]">
+            <img src="${flags}" class="w-[300px] h-[300px]"">
+            <div>
+         <h1 class="font-bold">${name}</h
+                    
+            <h1 class="font-bold">${capital}</h1>
+           <h1 class="font-bold">${content}</h1>
+
+             </div>   
+            
+            
+            </div>
+            `;
+      result.innerHTML = htmlData;
+    }
+  </script>
+</html>
